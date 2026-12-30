@@ -55,6 +55,18 @@ h2{font-size:14px;color:var(--soft);margin:18px 2px 6px}
 @media(min-width:800px){.duo{display:grid}}
 @media(max-height:640px){.hs div{line-height:21px;font-size:14px}.pad{min-height:188px}.pad button{font-size:23px}.box{height:56px}.read{min-height:40px;font-size:15px}}
 .seg[data-sc=st] button{padding:4px 7px;font-size:14px}
+.box.long strong{font-size:20px;direction:rtl;text-align:left;unicode-bidi:plaintext}
+.pad .com{background:#dbe7ff;border-color:#93b0ee}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;flex-shrink:0}.who div{display:flex;gap:8px;align-items:baseline;background:#fff;border-radius:8px;padding:4px 8px;font-weight:700;min-width:0}.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who b{color:var(--go);min-width:20px;text-align:right}.who .e{color:var(--soft);font-weight:400}
+.seg.hot button{flex:0 0 auto;min-width:54px;border-color:#d97706;font-size:18px}
+#board{position:fixed;inset:0;background:#071427;color:#fff;display:flex;flex-direction:column;padding:calc(1.5vh + env(safe-area-inset-top)) 3vw 1.5vh;font-variant-numeric:tabular-nums;--u:min(5vw,5.2vh)}#board h1{font-size:calc(var(--u)*.7);color:#9fb4d3;padding-right:60px}#board>button{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;width:48px;height:48px;font-size:22px;color:#9fb4d3}
+#board h1{min-height:42px;line-height:42px}#board .z{background:#b45309;border-radius:14px;padding:1.2vh 3vw;margin:1.2vh 0}#board .z small{display:block;font-size:calc(var(--u)*.6)}#board .z strong{display:block;font-size:calc(var(--u)*1.25);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board .z span{font-size:calc(var(--u)*.75)}
+#board .l{flex:1;min-height:0;overflow:hidden}#board .z{flex-shrink:0}#board .l div{display:flex;align-items:baseline;gap:2vw;font-size:var(--u);line-height:1.5;border-bottom:1px solid #22385a}#board .l i{font-style:normal;color:#fbbf24;width:1.4em;font-weight:800}#board .l span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board .l em{font-style:normal;font-size:.7em;color:#86efac}#board footer{font-size:calc(var(--u)*.55);color:#9fb4d3;padding-top:1vh}
+.tabs button{padding:0 2px;min-width:0}
+@media(max-height:740px) and (max-width:559px){header{min-height:46px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:2px}.pane{padding:5px 8px}#enter{gap:5px}#enter .seg button{min-height:34px;padding:1px 10px}.box{height:52px;padding:1px 10px}.box strong{line-height:28px;font-size:25px}.who{gap:3px 6px}.who div{padding:2px 8px;font-size:15px}.pad{min-height:182px;gap:5px}.pad button{font-size:24px}.read{min-height:0}.flash{padding:3px 10px}.flash button{min-height:34px}.tabs button{min-height:44px}}
+@media(max-height:600px) and (max-width:559px){.seg.hot{display:none}#enter .seg button{min-height:31px}.box{height:46px}.box strong{line-height:24px;font-size:22px}.who div{font-size:13px;padding:1px 6px}.pad{min-height:160px;gap:4px}.flash{font-size:14px;padding:2px 8px}.flash button{min-height:30px}.tabs button{min-height:40px;font-size:14px}}
+@media(max-height:480px) and (min-width:560px){.duo{display:flex}header{min-height:44px;padding-top:calc(0px + env(safe-area-inset-top));padding-bottom:0}.tabs button{min-height:36px}#enter,.duo #enter{max-width:none;position:relative;padding-right:calc(46% + 10px);gap:5px}#enter .pad{position:absolute;top:6px;bottom:6px;right:10px;width:45%;min-height:0;max-height:none;gap:5px}#enter .pad button{font-size:22px}#enter .seg button{min-height:34px;padding:1px 9px}.box{height:52px}.flash{padding:3px 10px}.flash button{min-height:32px}.who div{padding:2px 6px;font-size:14px}}
+@media(max-height:740px) and (max-width:559px),(max-height:480px) and (min-width:560px){.box small{font-size:12px;line-height:14px}.box.long strong{line-height:24px}}
 </style>
 </head>
 <body>
@@ -172,7 +184,7 @@ function openEvent() {
 }
 function readRaces() { S.R = {}; S.races.sort((a, b) => a.o - b.o).forEach(r => { try { S.R[r.id] = JSON.parse(r.d); S.R[r.id].by = new Map(S.R[r.id].u.map(u => [u.i, u])); } catch (e) {} }); }
 function openRace(id) {
-  S.race = id; S.view = 'race'; S.log = []; S.ready = !!S.demo; S.tab = 'enter'; clearIn(); S.pt = S.R[id].laps > 1 ? 'next' : 'f'; S.cm = S.R[id].crit ? 'sprint' : 'fin'; S.cl = ''; S.chips = []; S.flash = null; S.cont = false; stop('log');
+  S.race = id; S.view = 'race'; S.log = []; S.ready = !!S.demo; S.tab = 'enter'; clearIn(); S.pt = S.R[id].laps > 1 ? 'next' : 'f'; S.cm = S.R[id].crit ? 'sprint' : 'fin'; S.cl = ''; S.flash = null; S.cont = false; stop('log');
   if (S.demo) S.log = S.dlog.filter(e => e.r === id);
   else OFF.log = SHDB.watchAll(['ev', S.now.ev, 'log'], id, (l, old) => { S.log = l; S.net = !old; S.ready = true; draw(); }, refused);
   draw();
@@ -200,7 +212,7 @@ function calc() {
     C.done = rk(C.t); C.out = X.u.filter(u => C.st(u)); C.wait = X.u.filter(u => !C.st(u) && !C.t(u)); C.at = i => rk(u => { const v = C.val('sp:' + u.i + ':' + i); return v || 0; });
   } else {
     const line = (C.val('fin') || []).filter(q => X.by.has('r' + q[0])), inn = new Set(line.map(q => 'r' + q[0])); C.line = line;
-    let t = null; C.done = line.map(q => { if (q[1]) t = q[1]; return {u: X.by.get('r' + q[0]), t}; }); C.st = u => X.dsq.indexOf(u.i) >= 0 ? 'DSQ' : inn.has(u.i) ? '' : C.val('st:' + u.i) || ''; C.done = C.done.filter(d => !C.st(d.u)); C.out = X.u.filter(u => C.st(u)); C.wait = X.u.filter(u => !inn.has(u.i) && !C.st(u));
+    const all = grpT(line); let t = null; C.done = line.map((q, i) => { if (q[1]) t = q[1]; else if (!all) t = null; return {u: X.by.get('r' + q[0]), t}; }); C.st = u => X.dsq.indexOf(u.i) >= 0 ? 'DSQ' : inn.has(u.i) ? '' : C.val('st:' + u.i) || ''; C.done = C.done.filter(d => !C.st(d.u)); C.out = X.u.filter(u => C.st(u)); C.wait = X.u.filter(u => !inn.has(u.i) && !C.st(u));
     if (X.crit) {
       const M = new Map(), g = i => { if (!M.has(i)) M.set(i, {pts: 0, wins: 0, lg: +C.val('lg:' + i.slice(1)) || 0}); return M.get(i); }; X.u.forEach(u => { if (C.val('lg:' + u.i.slice(1))) g(u.i); });
       let last = []; X.crit.plan.forEach(p => { const l = (p.kind === 'f' ? C.done.map(d => d.u.i) : (C.val('cs:' + p.lap) || []).map(i => 'r' + i)); if (l.length && p.kind !== 'f') last = l; l.slice(0, p.pts.length).forEach((i, n) => { const o = g(i); o.pts += p.pts[n]; if (!n && p.kind === 's') o.wins++; }); });
@@ -210,6 +222,7 @@ function calc() {
   }
   return C;
 }
+const grpT = v => v.slice(1).some(q => q[1]);      // same rule as the laptop: without any time behind the first rider, it is a finish order only
 const nextLap = (C, u) => { const n = C.X.laps; let i = n - 1; while (i > 0 && !C.val('sp:' + u.i + ':' + (i - 1))) i--; return i; };
 const ptName = (X, i) => i === 'f' ? 'Finish' : X.laps > 1 ? (i >= X.laps - 1 ? 'Finish (lap ' + X.laps + ')' : 'Lap ' + (i + 1) + (i + 1 === X.hand ? ', changeover' : '')) : X.pts[i] + ' km';
 const uName = u => u ? (u.b ? u.b + ' ' : '') + u.m : 'Unknown rider';
@@ -221,6 +234,11 @@ function find(X) {
   if (!IN.bib) return {}; const l = X.u.filter(u => +u.b === +IN.bib); if (l.length === 1) return {u: l[0]}; if (l.length) return {err: 'BIB ' + IN.bib + ' is used twice'};
   const o = Object.keys(S.R).map(k => S.R[k]).find(r => r !== X && r.u.some(u => u.b && +u.b === +IN.bib)); return {err: 'BIB ' + IN.bib + ' is not in this race' + (o ? ' (' + o.short + ')' : '')};
 }
+function bibs(X, max) {          // "12,45,7": all riders or the first mistake. Nothing is saved while there is a mistake
+  const L = IN.bib.split(',').filter(Boolean), us = []; for (const b of L) { const one = IN.bib; IN.bib = b; const F = find(X); IN.bib = one; if (!F.u) return {us, err: F.err}; if (us.indexOf(F.u) >= 0) return {us, err: 'BIB ' + b + ' is typed twice'}; us.push(F.u); }
+  return max && us.length > max ? {us, err: 'Only the first ' + max + ' get points. Delete ' + (us.length - max)} : {us};
+}
+const num = u => +u.i.slice(1), wrong = () => { IN.fresh = IN.bib.indexOf(',') < 0; };
 function readTT(C) {             // {u, slot, v, text} or {err}
   const X = C.X, F = find(X); if (F.err) return {err: F.err}; if (!F.u) return {};
   const u = F.u, clk = LS.get('clk', false), i = S.pt === 'next' ? nextLap(C, u) : S.pt === 'f' ? 'f' : S.pt, fin = i === 'f' || (X.laps > 1 && i >= X.laps - 1), base = {u, i, slot: IN.st ? 'st:' + u.i : fin ? 't:' + u.i : 'sp:' + u.i + ':' + i, fin};
@@ -259,16 +277,17 @@ function finSheet(C) {
   return {v: q.v, rep: [], mine: false, who: L.map(o => o.e.who + ': ' + o.v.length + ' riders').join(', ')};
 }
 async function saveFin(C) {
-  const X = C.X, H = finSheet(C); if (!H.mine) return; const F = find(X); if (!F.u) { if (F.err) IN.fresh = true; return; }
-  const id = +F.u.i.slice(1), p = H.v.findIndex(q => q[0] === id);
+  const X = C.X, H = finSheet(C); if (!H.mine) return; const B = bibs(X), us = B.us; if (B.err || !us.length) { if (B.err) wrong(); return; }
+  const at = u => H.v.findIndex(q => q[0] === num(u)), names = us.length > 1 ? 'BIB ' + us.map(u => u.b).join(', ') : uName(us[0]), placed = us.filter(u => at(u) >= 0);
   if (IN.st) {
-    if (p >= 0 && (await ask(uName(F.u) + ' has place ' + (p + 1) + '. Remove the place and save ' + IN.st + '?', [['Remove the place', 'red'], ['Cancel', 'lite']])) !== 0) return;
-    const ids = await putSlot(C, 'st:' + F.u.i, IN.st, uName(F.u)); if (!ids) return; if (p >= 0) send('fin', without(H.v, p), H.rep); flash(uName(F.u) + '  ' + IN.st, '', p >= 0 ? null : ids); clearIn(); return;
+    if (placed.length && (await ask('Already in the finish order: BIB ' + placed.map(u => u.b + ' (place ' + (at(u) + 1) + ')').join(', ') + '. Remove and save ' + IN.st + '?', [['Remove the place', 'red'], ['Cancel', 'lite']])) !== 0) return;
+    const ids = []; let n = 0; for (const u of us) { const g = await putSlot(C, 'st:' + u.i, IN.st, uName(u)); if (g) { ids.push(...g); n++; } } if (!n) return;
+    if (placed.length) { let v = H.v; placed.forEach(u => { v = without(v, v.findIndex(q => q[0] === num(u))); }); send('fin', v, H.rep); } flash(names + '  ' + IN.st, '', placed.length ? null : ids); clearIn(); return;
   }
-  if (p >= 0) { flash('BIB ' + F.u.b + ' already has place ' + (p + 1), 'bad'); IN.fresh = true; return; }
+  if (placed.length) { flash('BIB ' + placed[0].b + ' already has place ' + (at(placed[0]) + 1) + '. Nothing was saved', 'bad'); wrong(); return; }
   let t = null; if (IN.time) { const r = toMs(IN.time, false); if (r.err) return; t = r.v; const b = H.v.filter(q => q[1]).pop(); if (b && t < b[1]) { flash(wDur(t) + ' is faster than the rider before (' + wDur(b[1]) + ')', 'bad'); return; } }
-  const st = C.Q['st:' + F.u.i], i = send('fin', H.v.concat([[id, t]]), H.rep); if (st && st.v) send('st:' + F.u.i, null, st.ids); S.cont = false;
-  flash((H.v.length + 1) + '. ' + uName(F.u) + (t ? '  ' + wDur(t) : ''), '', [i]); clearIn();
+  const i = send('fin', H.v.concat(us.map((u, n) => [num(u), n ? null : t])), H.rep); us.forEach(u => { const st = C.Q['st:' + u.i]; if (st && st.v) send('st:' + u.i, null, st.ids); }); S.cont = false;
+  flash('Place ' + (H.v.length + 1) + (us.length > 1 ? ' to ' + (H.v.length + us.length) : '') + ': ' + names + (t ? '  ' + wDur(t) : ''), '', [i]); clearIn();
 }
 const without = (v, p) => { const l = v.map(q => q.slice()); if (l[p + 1] && !l[p + 1][1]) l[p + 1][1] = l[p][1]; l.splice(p, 1); return l; };
 async function editFin(p) {
@@ -280,11 +299,15 @@ async function editFin(p) {
 // ---- criterium ----
 const sprints = X => X.crit.plan.filter(p => p.kind !== 'f'), curSprint = C => sprints(C.X).find(p => p.lap === S.cl) || sprints(C.X).find(p => !(C.val('cs:' + p.lap) || []).length) || sprints(C.X).slice(-1)[0];
 async function saveSprint(C) {
-  const p = curSprint(C); if (!p) return;
-  if (IN.bib) { const F = find(C.X); if (!F.u) { IN.fresh = true; return; } const id = +F.u.i.slice(1); if (S.chips.indexOf(id) >= 0) flash('BIB ' + F.u.b + ' is already typed', 'bad'); else if (S.chips.length >= p.pts.length) flash('Only the first ' + p.pts.length + ' get points', 'bad'); else { S.chips.push(id); S.cl = p.lap; S.flash = null; } IN.bib = ''; return; }
-  if (!S.chips.length) return; const ids = await putSlot(C, 'cs:' + p.lap, S.chips.slice(), 'Sprint of lap ' + p.lap); if (!ids) return; flash('Sprint of lap ' + p.lap + ' saved: ' + showVal('cs', S.chips, C.X), '', ids); S.chips = []; S.cl = '';
+  const p = curSprint(C); if (!p) return; const B = bibs(C.X, p.pts.length), us = B.us; if (B.err || !us.length) { if (B.err) wrong(); return; }
+  const out = us.filter(u => C.st(u)); if (out.length && (await ask('BIB ' + out.map(u => u.b + ' is ' + C.st(u)).join(', ') + '. Save the sprint anyway?', [['Correct it', 'go'], ['Save anyway', 'lite']])) !== 1) return;
+  if (us.length < p.pts.length && (await ask('Only ' + us.length + ' of ' + p.pts.length + ' BIBs for lap ' + p.lap + '.', [['Type the others', 'go'], ['Save ' + us.length + ' only', 'lite']])) !== 1) return;
+  const v = us.map(num), ids = await putSlot(C, 'cs:' + p.lap, v, 'Sprint of lap ' + p.lap); if (!ids) return; S.cl = ''; clearIn(); flash('Lap ' + p.lap + ': ' + uName(us[0]) + ' wins, ' + p.pts[0] + ' pt', 'hot', ids);
 }
-async function saveLap(C, d) { const F = find(C.X); if (!F.u) { IN.fresh = true; return; } if (!d) { flash('Choose +1 lap or −1 lap', 'bad'); return; } const s = 'lg:' + F.u.i.slice(1), q = C.Q[s], v = (q && +q.v || 0) + d, i = send(s, v || null, q ? q.ids : []); flash(uName(F.u) + '  ' + (v > 0 ? '+' : '') + v + ' lap', '', [i]); clearIn(); }
+async function saveLap(C, d) {
+  const B = bibs(C.X); if (B.err || !B.us.length) { if (B.err) wrong(); return; } if (!d) { flash('Choose +1 lap or −1 lap', 'bad'); return; }
+  const ids = B.us.map(u => { const s = 'lg:' + num(u), q = C.Q[s]; return send(s, ((q && +q.v || 0) + d) || null, q ? q.ids : []); }); flash('BIB ' + B.us.map(u => u.b).join(', ') + ': ' + (d > 0 ? '+1' : '−1') + ' lap', '', ids); clearIn();
+}
 // ---- taking back ----
 function flash(t, c, ids) { S.flash = {t, c: c || '', ids}; clearTimeout(S.ft); S.ft = setTimeout(() => { S.flash = null; draw(); }, ids ? 12000 : 4000); draw(); }
 function undo() {
@@ -301,6 +324,7 @@ function netPill() {
 }
 const page = (t, b, back) => '<header>' + (back ? '<button data-do="back" aria-label="Back">&#8592;</button>' : '') + '<h1>' + esc(t) + '</h1>' + (S.view === 'races' || S.view === 'race' ? netPill() : '') + '</header>' + b;
 function draw() {
+  if (S.tab !== 'board' || S.view !== 'race') awake(false);
   if (typeof DRAWN !== 'undefined' && PRESS) { LATE = true; return; }
   const A = $('#app'), v = S.view, keep = {}; if (v === 'login' && $('#em')) return void ($('#lm').innerHTML = S.err ? '<div class="msg bad">' + esc(S.err) + '</div>' : '');
   A.querySelectorAll('[data-sc]').forEach(e => { keep[e.dataset.sc] = [e.scrollTop, e.scrollLeft]; }); const W = b => '<main><div class="wrap">' + b + '</div></main>', out = '<button class="btn lite" data-do="logout">Log out</button>';
@@ -315,13 +339,13 @@ function draw() {
   A.querySelectorAll('[data-sc]').forEach(e => { const k = keep[e.dataset.sc]; if (k) { e.scrollTop = k[0]; e.scrollLeft = k[1]; } });
 }
 function drawRace(A) {
-  if (!S.R[S.race]) { S.view = 'races'; S.flash = null; draw(); return; } const C = calc(), X = C.X, wide = innerWidth >= 800; if (wide && S.tab === 'rank') S.tab = 'enter';
-  A.innerHTML = page(X.short, '<div class="duo">' + (S.tab === 'enter' ? '<div class="pane" id="enter" data-sc="e">' + (C.tt ? enterTT(C) : enterRR(C)) + '</div>' : '<div class="pane" data-sc="' + S.tab + '">' + (S.tab === 'rank' ? rank(C) : hist(C)) + '</div>') + (wide ? '<div class="pane" id="side" data-sc="s">' + rank(C) + '</div>' : '') + '</div><nav class="tabs">' + [['enter', 'Enter'], wide ? null : ['rank', C.X.crit ? 'Standing' : 'Ranking'], ['hist', 'All entries' + (C.bad.length ? ' (' + C.bad.length + '!)' : '')]].filter(Boolean).map(([k, t]) => '<button data-tab="' + k + '" class="' + (S.tab === k ? 'on' : '') + '">' + t + '</button>').join('') + '</nav>', 1);
+  if (!S.R[S.race]) { S.view = 'races'; S.flash = null; draw(); return; } const C = calc(), X = C.X, wide = innerWidth >= 800 && innerHeight > 480; if (wide && S.tab === 'rank') S.tab = 'enter'; const bd = S.tab === 'board' && X.crit; awake(!!bd); if (bd) { A.innerHTML = board(C); return; }
+  A.innerHTML = page(X.short, '<div class="duo">' + (S.tab === 'enter' ? '<div class="pane" id="enter" data-sc="e">' + (C.tt ? enterTT(C) : enterRR(C)) + '</div>' : '<div class="pane" data-sc="' + S.tab + '">' + (S.tab === 'rank' ? rank(C) : hist(C)) + '</div>') + (wide ? '<div class="pane" id="side" data-sc="s">' + rank(C) + '</div>' : '') + '</div><nav class="tabs">' + [['enter', 'Enter'], wide ? null : ['rank', C.X.crit ? 'Standing' : 'Ranking'], X.crit ? ['board', 'Board'] : null, ['hist', 'All entries' + (C.bad.length ? ' (' + C.bad.length + '!)' : '')]].filter(Boolean).map(([k, t]) => '<button data-tab="' + k + '" class="' + (S.tab === k ? 'on' : '') + '">' + t + '</button>').join('') + '</nav>', 1);
 }
 const flashHTML = () => S.flash ? '<div class="flash ' + S.flash.c + '" role="status"><span>' + esc(S.flash.t) + '</span>' + (S.flash.ids ? '<button data-do="undo">Undo</button>' : '') + '</div>' : '';
-const box = (k, l, v) => '<button class="box ' + (IN.at === k ? 'on' : '') + '" data-box="' + k + '"><small>' + l + '</small><strong>' + (esc(v) || '&nbsp;') + '</strong></button>';
+const box = (k, l, v, c) => '<button class="box ' + (IN.at === k ? 'on' : '') + (c || '') + '" data-box="' + k + '"><small>' + l + '</small><strong>' + (esc(v) || '&nbsp;') + '</strong></button>';
 const statSeg = L => '<div class="seg" data-sc="st">' + L.map(s => '<button data-st="' + s + '" class="' + (IN.st === s ? 'on' : '') + '">' + s + '</button>').join('') + '</div>';
-const keys = (t, next, dot) => '<div class="pad">' + [1, 2, 3, 'del', 4, 5, 6, 'save', 7, 8, 9, dot ? '.' : '', 0, 'clr'].map(k => k === 'save' ? '<button class="save ' + (next ? 'next' : '') + '" data-k="save">' + t + '</button>' : k === 'del' ? '<button class="del" data-k="del" aria-label="Delete last digit">&#9003;</button>' : k === '' ? '<span></span>' : '<button data-k="' + k + '"' + (k === 'clr' ? ' style="font-size:17px"' : '') + '>' + (k === 'clr' ? 'Clear' : k) + '</button>').join('') + '</div>';
+const keys = (t, next, dot, com) => '<div class="pad">' + [1, 2, 3, 'del', 4, 5, 6, 'save', 7, 8, 9, IN.at === 'time' && com ? '' : com ? ',' : dot ? '.' : '', 0, 'clr'].map(k => k === 'save' ? '<button class="save ' + (next ? 'next' : '') + '" data-k="save">' + t + '</button>' : k === 'del' ? '<button class="del" data-k="del" aria-label="Delete last digit">&#9003;</button>' : k === '' ? '<span></span>' : '<button data-k="' + k + '"' + (k === 'clr' ? ' style="font-size:17px"' : k === ',' ? ' class="com" aria-label="Comma, next BIB"' : '') + '>' + (k === 'clr' ? 'Clear' : k) + '</button>').join('') + '</div>';
 function top3(C) { const l = C.done.filter(o => o.p <= 3); return '<div class="hs" aria-label="Hot seat">' + (l.length ? l.map((o, i) => '<div><b>' + o.p + '</b><span>' + esc(uName(o.u)) + '</span><i>' + (i ? wBehind(o.t, l[0].t) : wDur(o.t, 1)) + '</i></div>').join('') : '<div><span>Hot seat: no finisher yet</span></div>') + '</div>'; }
 function enterTT(C) {
   const X = C.X, team = X.ev !== 'ITT', r = readTT(C), clk = LS.get('clk', false), T = IN.time ? toMs(IN.time, clk) : {}; let h = flashHTML() || top3(C);
@@ -336,24 +360,34 @@ function enterTT(C) {
   return h + keys(IN.at === 'bib' && !IN.st ? 'NEXT' : 'SAVE', IN.at === 'bib' && !IN.st, IN.at === 'time');
 }
 function enterRR(C) {
-  const X = C.X, F = find(X); let h = flashHTML();
+  const X = C.X; let h = flashHTML();
   if (X.crit) h += '<div class="seg">' + [['sprint', 'Sprints'], ['laps', 'Laps +/−'], ['fin', 'Finish']].map(([k, t]) => '<button data-cm="' + k + '" class="' + (S.cm === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
-  const who = F.u ? '<div>' + esc(F.u.m) + ', ' + esc(F.u.s) + '</div>' : F.err ? '<div class="no">' + esc(F.err) + '</div>' : '';
+  const B = bibs(X), us = B.us, say = B.err ? '<div class="no">' + esc(B.err) + '</div>' : '', who = say || (us.length === 1 ? '<div>' + esc(us[0].m) + ', ' + esc(us[0].s) + '</div>' : us.length ? '<div>' + us.length + ' riders, last: ' + esc(uName(us[us.length - 1])) + '</div>' : ''), long = IN.bib.length > 9 ? ' long' : '';
   if (X.crit && S.cm === 'sprint') {
-    const p = curSprint(C); if (!p) return h + '<div class="msg">Set the sprint laps on the laptop.</div>'; const had = C.val('cs:' + p.lap) || [];
-    return h + '<div class="seg" data-sc="cl">' + sprints(X).map(q => '<button data-cl="' + q.lap + '" class="' + (q === p ? 'on' : (C.val('cs:' + q.lap) || []).length ? 'done' : '') + '">Lap ' + q.lap + ((C.val('cs:' + q.lap) || []).length ? ' ✓' : '') + '</button>').join('') + '</div><div class="two">' + box('bib', 'BIBs in the order over the line, lap ' + p.lap, IN.bib) + '</div><div class="chips">' + S.chips.map((i, n) => '<button data-chip="' + n + '">' + (X.by.get('r' + i) || {}).b + ' <small>' + p.pts[n] + ' pt</small> &#10005;</button>').join('') + '</div><div class="read">' + (who || (S.chips.length ? '<div class="ok">Press SAVE when the order is complete</div>' : had.length ? '<div class="am">Saved: ' + esc(showVal('cs', had, X)) + '</div>' : '<div style="color:var(--soft)">Points: ' + p.pts.join(', ') + '</div>')) + '</div>' + keys(IN.bib || !S.chips.length ? 'ADD' : 'SAVE', !!IN.bib || !S.chips.length);
+    const p = curSprint(C); if (!p) return h + '<div class="msg">Set the sprint laps on the laptop.</div>'; const had = C.val('cs:' + p.lap) || [], E = bibs(X, p.pts.length).err, hot = C.stand.filter(o => o.pts && us.indexOf(o.u) < 0).slice(0, 12);
+    return h + '<div class="seg" data-sc="cl">' + sprints(X).map(q => '<button data-cl="' + q.lap + '" class="' + (q === p ? 'on' : (C.val('cs:' + q.lap) || []).length ? 'done' : '') + '">Lap ' + q.lap + ((C.val('cs:' + q.lap) || []).length ? ' ✓' : '') + '</button>').join('') + '</div><div class="two">' + box('bib', 'Lap ' + p.lap + ': BIBs in order, with commas', IN.bib, long) + '</div>'
+      + '<div class="who">' + p.pts.map((n, i) => '<div class="' + (us[i] ? '' : 'e') + '"><b>' + n + '</b><span>' + (us[i] ? esc(uName(us[i])) : (i ? 'place ' + (i + 1) : 'winner')) + '</span></div>').join('') + '</div>' + (E || had.length ? '<div class="read" style="min-height:20px">' + (E ? '<div class="no">' + esc(E) + '</div>' : '<div class="am">Saved already: ' + esc(showVal('cs', had, X)) + '</div>') + '</div>' : '')
+      + (hot.length ? '<div class="seg hot" data-sc="hot">' + hot.map(o => '<button data-add="' + esc(o.u.b) + '">' + esc(o.u.b) + '</button>').join('') + '</div>' : '') + keys('SAVE', false, false, true);
   }
-  if (X.crit && S.cm === 'laps') { const v = F.u ? +C.val('lg:' + F.u.i.slice(1)) || 0 : 0; return h + '<div class="two">' + box('bib', 'BIB', IN.bib) + '</div><div class="read">' + (who || '<div style="color:var(--soft)">Rider who gained or lost a lap</div>') + (F.u ? '<div class="ok">Now: ' + (v > 0 ? '+' : '') + v + '</div>' : '') + '</div><div class="two"><button class="btn go" data-lg="1">+1 lap</button><button class="btn red" data-lg="-1">−1 lap</button></div>' + keys('OK', true); }
+  if (X.crit && S.cm === 'laps') { const v = us.length === 1 ? +C.val('lg:' + num(us[0])) || 0 : 0; return h + '<div class="two">' + box('bib', 'BIB, or several with commas', IN.bib, long) + '</div><div class="read">' + (who || '<div style="color:var(--soft)">Riders who gained or lost a lap</div>') + (us.length === 1 ? '<div class="ok">Now: ' + (v > 0 ? '+' : '') + v + '</div>' : '') + '</div><div class="two"><button class="btn go" data-lg="1">+1 lap</button><button class="btn red" data-lg="-1">−1 lap</button></div>' + keys('OK', true, false, true); }
   const H = finSheet(C); if (!H.mine) return h + '<div class="msg warn">There is a finish order already. ' + esc(H.who) + '.</div><button class="btn go" data-cont="1">Continue that list</button><button class="btn lite" data-cont="own">Make my own list, as second judge</button><p style="margin:12px 2px;color:var(--soft)">With two lists, the laptop compares them and shows where they differ.</p>' + finRows(C, H.v, false);
   const T = IN.time ? toMs(IN.time) : {}; if (IN.time && T.err) h += '<div class="read"><div class="no">' + esc(T.err) + '</div></div>';
-  h += '<div class="two">' + box('bib', 'BIB for place ' + (H.v.length + 1), IN.bib) + box('time', 'Time, only if new', IN.st || (T.v ? wDur(T.v) : IN.time)) + '</div><div class="read" style="min-height:22px">' + (who || '<div style="color:var(--soft)">' + H.v.length + ' of ' + X.u.length + ' placed. No time = same time as the rider before</div>') + '</div>' + statSeg(STAT);
-  return h + '<div class="order" data-sc="o">' + finRows(C, H.v, true) + '</div>' + keys(IN.st ? 'SAVE' : 'ADD', false);
+  h += '<div class="two">' + box('bib', 'BIBs from place ' + (H.v.length + 1), IN.bib, long) + box('time', 'Time (optional)', IN.st || (T.v ? wDur(T.v) : IN.time)) + '</div><div class="read" style="min-height:22px">' + (who || '<div style="color:var(--soft)">' + H.v.length + ' of ' + X.u.length + ' placed. ' + (grpT(H.v) ? 'No time = same time as the rider before' : 'Times are optional') + '</div>') + '</div>' + statSeg(STAT);
+  return h + '<div class="order" data-sc="o">' + finRows(C, H.v, true) + '</div>' + keys(IN.st ? 'SAVE' : 'ADD', false, false, true);
 }
-function finRows(C, v, ed) { let t = null; const r = v.map((q, i) => { if (q[1]) t = q[1]; const u = C.X.by.get('r' + q[0]); return '<button class="row" ' + (ed ? 'data-fin="' + i + '"' : 'disabled') + '><span class="p">' + (i + 1) + '</span><span class="n">' + esc(uName(u)) + '</span><span class="t">' + (q[1] ? wDur(q[1]) : t ? 's.t.' : '') + (ed ? ' &#8942;' : '') + '</span></button>'; }).reverse(); return r.length ? '<div class="list">' + r.join('') + '</div>' : ''; }
+function finRows(C, v, ed) { let t = null; const all = grpT(v); const r = v.map((q, i) => { if (q[1]) t = q[1]; const u = C.X.by.get('r' + q[0]); return '<button class="row" ' + (ed ? 'data-fin="' + i + '"' : 'disabled') + '><span class="p">' + (i + 1) + '</span><span class="n">' + esc(uName(u)) + '</span><span class="t">' + (q[1] ? wDur(q[1]) : t && all ? 's.t.' : '') + (ed ? ' &#8942;' : '') + '</span></button>'; }).reverse(); return r.length ? '<div class="list">' + r.join('') + '</div>' : ''; }
+const won = (C, p) => (p.kind === 'f' ? C.done.map(d => d.u) : (C.val('cs:' + p.lap) || []).map(i => C.X.by.get('r' + i)).filter(Boolean)).slice(0, p.pts.length);
+function sprintRows(C) { return C.X.crit.plan.map(p => ({p, l: won(C, p)})).filter(o => o.l.length).reverse().map(o => '<div class="row"><span class="p" style="width:60px;white-space:nowrap">' + (o.p.kind === 'f' ? 'Final' : 'Lap ' + o.p.lap) + '</span><span class="n"><b>' + esc(uName(o.l[0])) + '</b><small>' + o.l.map((u, i) => esc(u.b) + ' (' + o.p.pts[i] + ')').join(', ') + '</small></span><span class="t">' + o.p.pts[0] + ' pt</span></div>').join(''); }
+function board(C) {              // to be read from a distance
+  const P = C.X.crit.plan.map(p => ({p, l: won(C, p)})).filter(o => o.l.length), z = P[P.length - 1], next = sprints(C.X).find(p => !(C.val('cs:' + p.lap) || []).length), n = innerHeight > innerWidth ? 10 : 6;
+  return '<div id="board"><button data-tab="enter" aria-label="Close the points board">&#10005;</button><h1>' + esc(C.X.short) + '</h1>' + (z ? '<div class="z"><small>' + (z.p.kind === 'f' ? 'Final sprint' : 'Sprint, lap ' + z.p.lap) + '</small><strong>' + esc(uName(z.l[0])) + '</strong><span>' + z.l.map((u, i) => esc(u.b) + ' <b>+' + z.p.pts[i] + '</b>').join(' &nbsp; ') + '</span></div>' : '<div class="z"><strong>No sprint yet</strong></div>')
+    + '<div class="l">' + C.stand.slice(0, n).map((o, i) => '<div><i>' + (i + 1) + '</i><span>' + esc(uName(o.u)) + '</span>' + (o.lg ? '<em>' + (o.lg > 0 ? '+' : '') + o.lg + ' lap</em>' : '') + '<b>' + o.pts + '</b></div>').join('') + '</div><footer>' + (C.bad.length ? 'Two different entries. Not final' : next && !C.done.length ? 'Next sprint: lap ' + next.lap + ' of ' + C.X.crit.N : 'Provisional') + (offline() ? '. No network, may be old' : '') + '</footer></div>';
+}
+let WAKE = null; async function awake(on) { try { if (on && !WAKE && navigator.wakeLock) { WAKE = await navigator.wakeLock.request('screen'); WAKE.addEventListener('release', () => { WAKE = null; }); } else if (!on && WAKE) await WAKE.release(); } catch (e) {} }
 function rank(C) {
   const X = C.X, bad = u => C.bad.some(s => s.split(':')[1] === u.i), row = (p, u, t, sm) => '<div class="row' + (bad(u) ? ' bad' : '') + '"><span class="p">' + p + '</span><span class="n">' + esc(uName(u)) + '<small>' + esc(u.b ? u.s : '') + '</small></span><span class="t">' + t + (sm ? '<small>' + sm + '</small>' : '') + '</span></div>';
   let h = C.bad.length ? '<div class="msg warn">Two different entries: ' + esc(C.bad.map(s => slotName(s, X)).join('; ')) + '. The first one counts until the laptop decides.</div>' : ''; const L = l => l.length ? '<div class="list">' + l.join('') + '</div>' : '';
-  if (X.crit) h += '<h2>Standing</h2>' + (C.stand.length ? L(C.stand.map((o, i) => row(i + 1, o.u, o.pts + ' pt', o.lg ? (o.lg > 0 ? '+' : '') + o.lg + ' lap' : ''))) : '<div class="msg">No points yet</div>');
+  if (X.crit) h += '<h2>Standing</h2>' + (C.stand.length ? L(C.stand.map((o, i) => row(i + 1, o.u, o.pts + ' pt', o.lg ? (o.lg > 0 ? '+' : '') + o.lg + ' lap' : ''))) : '<div class="msg">No points yet</div>') + (sprintRows(C) ? '<h2>Sprint winners</h2><div class="list">' + sprintRows(C) + '</div>' : '');
   else if (C.tt) { h += '<h2>Finish</h2>' + (C.done.length ? L(C.done.map((o, i) => row(o.p, o.u, i ? wBehind(o.t, C.done[0].t) : wDur(o.t, 1), i ? wDur(o.t, 1) : ''))) : '<div class="msg">No finisher yet</div>'); const n = X.laps > 1 ? X.laps - 1 : X.pts.length; for (let i = n - 1; i >= 0; i--) { const l = C.at(i); if (l.length) h += '<h2>' + ptName(X, i) + '</h2>' + L(l.map((o, j) => row(o.p, o.u, j ? wBehind(o.t, l[0].t) : wDur(o.t, 1)))); } }
   else h += '<h2>Finish order</h2>' + (C.done.length ? L(C.done.map((o, i) => row(i + 1, o.u, o.t ? wDur(o.t) : ''))) : '<div class="msg">No finisher yet</div>');
   if (C.out.length) h += '<h2>Out of the race</h2>' + L(C.out.map(u => row('', u, C.st(u)))); return h + '<h2>Still to finish: ' + C.wait.length + '</h2>' + L(C.wait.map(u => row('', u, C.tt ? 'start ' + wClock(u.x) : '')));
@@ -367,16 +401,18 @@ function hist(C) {
 function key(k) {
   const f = IN.at; if (k === 'save') { const C = calc(); if (C.tt && IN.at === 'bib' && !IN.st) { const F = find(C.X); if (F.u) IN.at = 'time'; else if (IN.bib) IN.fresh = true; draw(); return; } save(); return; }
   if (S.flash && S.flash.ids === undefined) S.flash = null; if (S.flash && k !== 'del') S.flash = null;
-  if (k === 'clr') clearIn(); else { if (f === 'time' && IN.st) IN.st = ''; if (f === 'bib' && C0() && IN.team) return; let v = IN.fresh ? '' : IN[f]; IN.fresh = false; if (k === 'del') v = v.slice(0, -1); else if (k === '.') { if (f === 'time' && v && v.indexOf('.') < 0) v += '.'; } else if (f === 'bib' ? v.length < 5 : /\./.test(v) ? v.split('.')[1].length < 3 : v.length < 6) v += k; IN[f] = v; } draw();
+  if (k === 'clr') clearIn(); else { if (f === 'time' && IN.st) IN.st = ''; if (f === 'bib' && C0() && IN.team) return; let v = IN.fresh ? '' : IN[f]; IN.fresh = false; if (k === 'del') v = v.slice(0, -1); else if (k === '.') { if (f === 'time' && v && v.indexOf('.') < 0) v += '.'; } else if (k === ',') { if (f === 'bib' && many() && v && v.slice(-1) !== ',') v += ','; } else if (f === 'bib' ? v.split(',').pop().length < 5 && v.length < 200 : /\./.test(v) ? v.split('.')[1].length < 3 : v.length < 6) v += k; IN[f] = v; } draw();
 }
+const many = () => !/^(ITT|TTT|MR)$/.test(S.R[S.race].ev);
 const C0 = () => { const e = S.R[S.race].ev; return e === 'TTT' || e === 'MR'; };
+function loadSprint() { clearIn(); const v = calc().val('cs:' + S.cl); if (v) IN.bib = v.map(i => (S.R[S.race].by.get('r' + i) || {}).b).filter(Boolean).join(','); }      // a saved sprint comes back into the box, to correct it
 async function tap(b) {
   const d = b.dataset;
   if (d.k !== undefined) return key(d.k); if (d.race) return openRace(d.race); if (d.tab) { S.tab = d.tab; return draw(); } if (d.box) { IN.at = d.box; if (d.box === 'time') IN.fresh = false; return draw(); }
   if (d.st) { IN.st = IN.st === d.st ? '' : d.st; if (IN.st) IN.time = ''; return draw(); } if (d.pt !== undefined) { S.pt = /^\d+$/.test(d.pt) ? +d.pt : d.pt; return draw(); } if (d.team) { IN.team = d.team; IN.at = 'time'; S.flash = null; return draw(); }
-  if (d.cm) { S.cm = d.cm; clearIn(); S.chips = []; return draw(); } if (d.cl) { S.cl = +d.cl; S.chips = []; return draw(); } if (d.chip) { S.chips.splice(+d.chip, 1); return draw(); } if (d.cont) { S.cont = d.cont === 'own' ? 'own' : true; return draw(); }
+  if (d.cm) { S.cm = d.cm; clearIn(); return draw(); } if (d.cl) { S.cl = +d.cl; loadSprint(); return draw(); } if (d.add) { IN.bib = (IN.fresh ? '' : IN.bib).replace(/,?$/, m => IN.bib && !IN.fresh ? ',' : '') + d.add + ','; IN.fresh = false; S.flash = null; return draw(); } if (d.cont) { S.cont = d.cont === 'own' ? 'own' : true; return draw(); }
   if (d.lg) { if (!BUSY && S.ready) await saveLap(calc(), +d.lg); return draw(); } if (d.fin) return editFin(+d.fin);
-  if (d.e) { const e = S.log.find(q => q.id === d.e), p = e.s.split(':'), X = S.R[S.race], u = X.by.get(p[0] === 'lg' ? 'r' + p[1] : p[1]); clearIn(); S.tab = 'enter'; if (p[0] === 'cs') { S.cm = 'sprint'; S.cl = +p[1]; S.chips = []; } else if (e.s === 'fin') S.cm = 'fin'; else { if (p[0] === 'lg') S.cm = 'laps'; else if (X.crit) S.cm = 'fin'; if (p[0] === 'sp') S.pt = +p[2]; else if (p[0] === 't') S.pt = X.laps > 1 ? X.laps - 1 : 'f'; if (u) { if (u.b) IN.bib = u.b; IN.team = u.i; IN.at = p[0] === 't' || p[0] === 'sp' ? 'time' : 'bib'; if (IN.at === 'bib' && C0()) IN.at = 'time'; } } return draw(); }
+  if (d.e) { const e = S.log.find(q => q.id === d.e), p = e.s.split(':'), X = S.R[S.race], u = X.by.get(p[0] === 'lg' ? 'r' + p[1] : p[1]); clearIn(); S.tab = 'enter'; if (p[0] === 'cs') { S.cm = 'sprint'; S.cl = +p[1]; loadSprint(); } else if (e.s === 'fin') S.cm = 'fin'; else { if (p[0] === 'lg') S.cm = 'laps'; else if (X.crit) S.cm = 'fin'; if (p[0] === 'sp') S.pt = +p[2]; else if (p[0] === 't') S.pt = X.laps > 1 ? X.laps - 1 : 'f'; if (u) { if (u.b) IN.bib = u.b; IN.team = u.i; IN.at = p[0] === 't' || p[0] === 'sp' ? 'time' : 'bib'; if (IN.at === 'bib' && C0()) IN.at = 'time'; } } return draw(); }
   switch (d.do) {
     case 'back': stop('log'); S.view = 'races'; S.race = ''; S.flash = null; return draw();
     case 'undo': return undo(); case 'clk': LS.set('clk', !LS.get('clk', false)); return draw();
@@ -393,7 +429,7 @@ let PRESS = false, LATE = false; const lift = () => { PRESS = false; if (LATE) {
 document.addEventListener('pointerdown', () => { PRESS = true; }); ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => setTimeout(lift, 60)));
 document.addEventListener('click', e => { PRESS = false; const b = e.target.closest('button'); if (b && !b.closest('.sheet') && !b.closest('form')) tap(b); });
 document.addEventListener('submit', async e => { e.preventDefault(); const em = $('#em').value.trim().toLowerCase(), pw = $('#pw').value; S.err = ''; if (!em || !pw) { S.err = 'Type the email and the password'; return draw(); } LS.set('em', em); try { await SHDB.login(em, pw); } catch (x) { S.err = SHDB.why(x); draw(); } });
-document.addEventListener('keydown', e => { if (S.view !== 'race' || S.tab !== 'enter' || SHEET || e.ctrlKey || e.metaKey) return; const k = e.key; if (/^\d$/.test(k)) key(k); else if (k === '.' || k === ',') key('.'); else if (k === 'Backspace') key('del'); else if (k === 'Enter') key('save'); else if (k === 'Escape') key('clr'); else return; e.preventDefault(); });
+document.addEventListener('keydown', e => { if (S.view !== 'race' || S.tab !== 'enter' || SHEET || e.ctrlKey || e.metaKey) return; const k = e.key; if (/^\d$/.test(k)) key(k); else if ((k === ',' || k === ' ' || k === '.') && many() && IN.at === 'bib') key(','); else if (k === '.' || k === ',') key('.'); else if (k === 'Backspace') key('del'); else if (k === 'Enter') key('save'); else if (k === 'Escape') key('clr'); else return; e.preventDefault(); });
 ['online', 'offline', 'resize'].forEach(n => addEventListener(n, () => { if (S.view === 'races' || S.view === 'race') draw(); }));
 document.addEventListener('gesturestart', e => e.preventDefault());
 var DRAWN = true; draw(); boot();
